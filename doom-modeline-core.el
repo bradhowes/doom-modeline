@@ -1707,26 +1707,31 @@ See docs of `add-variable-watcher'."
   (when (fboundp 'add-variable-watcher)
     (add-variable-watcher symbol watch-function)))
 
-(defun doom-modeline-propertize-text (text &optional face)
-  "Propertize TEXT with FACE."
-  (propertize text 'face `(:inherit (doom-modeline
-                                     ,face
-                                     ,(get-text-property 0 'face text)))))
+(defun doom-modeline-propertize-text (text &optional face raise)
+  "Propertize TEXT with FACE and RAISE."
+  (propertize text
+              'face `(:inherit (doom-modeline
+                                ,face
+                                ,(get-text-property 0 'face text)))
+              'display `(raise ,(or raise 0.12))))
 
-(defun doom-modeline-propertize-icon (icon &optional face)
+(defun doom-modeline-propertize-icon (icon &optional face raise)
   "Propertize the ICON with the specified FACE.
 
 The face should be the first attribute, or the font family may be overridden.
 So convert the face \":family XXX :height XXX :inherit XXX\" to
 \":inherit XXX :family XXX :height XXX\".
+The RAISE value indicates how much to \"lift\" the icons from the baseline.
 See https://github.com/seagle0128/doom-modeline/issues/301."
   (if doom-modeline-icon
       (when-let* ((props (get-text-property 0 'face icon)))
         (when (listp props)
           (cl-destructuring-bind (&key family height inherit &allow-other-keys) props
-            (propertize icon 'face `(:inherit (doom-modeline ,(or face inherit props))
+            (propertize icon
+                        'face `(:inherit (doom-modeline ,(or face inherit props))
                                      :family  ,(or family "")
-                                     :height  ,(or height 1.0))))))
+                                     :height  ,(or height 1.0))
+                        'display `(raise ,(or raise 0.12))))))
     (doom-modeline-propertize-text icon face)))
 
 (defun doom-modeline-icon (icon-set icon-name unicode text &rest args)
