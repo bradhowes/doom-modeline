@@ -1707,13 +1707,12 @@ See docs of `add-variable-watcher'."
   (when (fboundp 'add-variable-watcher)
     (add-variable-watcher symbol watch-function)))
 
-(defun doom-modeline-propertize-text (text &optional face raise)
+(defun doom-modeline-propertize-text (text &optional face)
   "Propertize TEXT with FACE and RAISE."
   (propertize text
               'face `(:inherit (doom-modeline
                                 ,face
-                                ,(get-text-property 0 'face text)))
-              'display `(raise ,(or raise 0.12))))
+                                ,(get-text-property 0 'face text)))))
 
 (defun doom-modeline-propertize-icon (icon &optional face raise)
   "Propertize the ICON with the specified FACE.
